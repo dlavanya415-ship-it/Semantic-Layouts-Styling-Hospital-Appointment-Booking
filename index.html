@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>City Harbor Medical Center — Appointment Booking</title>
+    <meta
+      name="description"
+      content="Hospital appointment booking platform with specialist filtering, validated scheduling, live performance instrumentation, and resilient diagnostics."
+    />
+    <meta property="og:title" content="City Harbor Medical Center — Appointment Booking" />
+    <meta
+      property="og:description"
+      content="Hospital appointment booking platform with specialist filtering, validated scheduling, live performance instrumentation, and resilient diagnostics."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#overview" class="brand-wordmark" data-hospital-name>
+          City Harbor Medical Center
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="#specialists" class="nav-link">Specialists</a>
+          <a href="#booking" class="nav-link">Book Visit</a>
+          <a href="#appointments" class="nav-link">Appointments</a>
+          <a href="#diagnostics" class="nav-link">Diagnostics</a>
+        </nav>
+
+        <div class="header-action">
+          <a href="#booking" class="btn btn-primary">Schedule Visit</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section id="overview" class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow-line">
+                Outpatient &amp; Specialty Care · Mon–Sat
+                <span data-clinic-hours>08:00–18:00</span>
+              </p>
+              <h1 class="hero-title">
+                Specialist hospital care, scheduled with clinical clarity.
+              </h1>
+              <p class="hero-lead">
+                Browse board-certified physicians across core hospital departments, check open
+                consultation hours, and confirm your visit in one validated workflow.
+              </p>
+              <div class="hero-actions">
+                <a href="#specialists" class="btn btn-primary">Browse Specialists</a>
+                <a href="#booking" class="btn btn-secondary">Open Booking Form</a>
+              </div>
+              <p class="hero-meta">
+                <span>Direct Specialist Scheduling</span>
+                <span aria-hidden="true">·</span>
+                <span data-lead-window-label>0 to 90 Day Booking Window</span>
+                <span aria-hidden="true">·</span>
+                <span>Instant Reference Confirmation</span>
+              </p>
+            </div>
+
+            <figure class="media-frame hero-media">
+              <img
+                src="/src/assets/images/hero_medical_pavilion_1796965827412.jpg"
+                alt="Exterior architectural view of City Harbor Medical Center pavilion and sunlit courtyard"
+                referrerpolicy="no-referrer"
+                class="cover-image"
+                data-fallback-img
+              />
+              <div class="media-fallback" hidden>
+                <span class="media-fallback-title" data-hospital-name>City Harbor Medical Center</span>
+                <span class="media-fallback-sub">Outpatient Clinical Pavilion</span>
+              </div>
+            </figure>
+          </div>
+
+          <div class="summary-strip" role="region" aria-label="Clinic Scheduling Overview">
+            <div class="summary-cell">
+              <span class="summary-label">Departments Open</span>
+              <strong class="summary-value tabular-nums" id="metric-departments">—</strong>
+            </div>
+            <div class="summary-cell">
+              <span class="summary-label">Active Specialists</span>
+              <strong class="summary-value tabular-nums" id="metric-specialists">—</strong>
+            </div>
+            <div class="summary-cell">
+              <span class="summary-label">Consultation Hours</span>
+              <strong class="summary-value tabular-nums" id="metric-hours">08:00 – 18:00</strong>
+            </div>
+            <div class="summary-cell">
+              <span class="summary-label">Directory Status</span>
+              <strong class="summary-value" id="metric-directory-source">Loading…</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="specialists" class="section-block" aria-labelledby="specialists-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 id="specialists-heading" class="section-title">Attending Specialists</h2>
+              <p class="section-subtitle">
+                Filter by clinical department or search by physician name, subspecialty, or spoken
+                language.
+              </p>
+            </div>
+            <p class="results-counter tabular-nums" id="directory-count" aria-live="polite">
+              Loading directory…
+            </p>
+          </div>
+
+          <div class="filter-toolbar">
+            <div
+              class="department-tabs"
+              id="department-tabs"
+              role="tablist"
+              aria-label="Filter specialists by department"
+            ></div>
+
+            <div class="search-controls">
+              <label for="specialist-search" class="visually-hidden">Search specialists</label>
+              <input
+                type="search"
+                id="specialist-search"
+                class="text-input search-input"
+                placeholder="Search doctor, subspecialty, or language"
+                autocomplete="off"
+              />
+              <button type="button" id="reset-filters-btn" class="btn btn-secondary">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div id="directory-notice" class="notice-banner" role="status" hidden></div>
+
+          <div id="specialists-grid" class="specialists-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="booking" class="section-block workspace-section" aria-labelledby="booking-heading">
+        <div class="container">
+          <div class="workspace-grid">
+            <div class="workspace-primary">
+              <div class="panel">
+                <div class="panel-header">
+                  <h2 id="booking-heading" class="section-title">Book an Appointment</h2>
+                  <p class="section-subtitle">
+                    All fields are validated against active clinic hours and booking lead-time
+                    rules.
+                  </p>
+                </div>
+
+                <div id="selected-specialist-banner" class="selected-banner" aria-live="polite">
+                  <span class="selected-banner-label">Selected Physician</span>
+                  <strong id="selected-specialist-name">Choose a specialist from the directory or dropdown</strong>
+                  <span id="selected-specialist-meta" class="selected-banner-meta"></span>
+                </div>
+
+                <form id="booking-form" class="booking-form" novalidate>
+                  <div id="form-error-summary" class="error-summary" role="alert" hidden></div>
+
+                  <fieldset class="form-fieldset">
+                    <legend class="fieldset-legend">Patient Information</legend>
+                    <div class="form-grid-2">
+                      <div class="field-group">
+                        <div class="field-label-row">
+                          <label for="patient-name" class="field-label">Patient Full Name</label>
+                          <span class="char-counter tabular-nums" id="patient-name-counter">0 / 80</span>
+                        </div>
+                        <input
+                          type="text"
+                          id="patient-name"
+                          name="patientName"
+                          class="text-input"
+                          placeholder="e.g. Maya Alvarez"
+                          autocomplete="name"
+                          required
+                          aria-describedby="error-patientName"
+                        />
+                        <p class="field-error" id="error-patientName" hidden></p>
+                      </div>
+
+                      <div class="field-group">
+                        <label for="patient-email" class="field-label">Email Address</label>
+                        <input
+                          type="email"
+                          id="patient-email"
+                          name="patientEmail"
+                          class="text-input"
+                          placeholder="maya.alvarez@example.com"
+                          autocomplete="email"
+                          required
+                          aria-describedby="error-patientEmail"
+                        />
+                        <p class="field-error" id="error-patientEmail" hidden></p>
+                      </div>
+                    </div>
+
+                    <div class="field-group">
+                      <label for="patient-phone" class="field-label">Contact Phone</label>
+                      <input
+                        type="tel"
+                        id="patient-phone"
+                        name="patientPhone"
+                        class="text-input"
+                        placeholder="+1 (555) 234-8910"
+                        autocomplete="tel"
+                        required
+                        aria-describedby="error-patientPhone"
+                      />
+                      <p class="field-error" id="error-patientPhone" hidden></p>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="form-fieldset">
+                    <legend class="fieldset-legend">Consultation Schedule</legend>
+                    <div class="form-grid-2">
+                      <div class="field-group">
+                        <label for="booking-department" class="field-label">Department</label>
+                        <select
+                          id="booking-department"
+                          name="department"
+                          class="select-input"
+                          required
+                          aria-describedby="error-department"
+                        ></select>
+                        <p class="field-error" id="error-department" hidden></p>
+                      </div>
+
+                      <div class="field-group">
+                        <label for="booking-specialist" class="field-label">Attending Specialist</label>
+                        <select
+                          id="booking-specialist"
+                          name="specialistId"
+                          class="select-input"
+                          required
+                          aria-describedby="error-specialistId"
+                        ></select>
+                        <p class="field-error" id="error-specialistId" hidden></p>
+                      </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                      <div class="field-group">
+                        <label for="booking-date" class="field-label">Appointment Date</label>
+                        <input
+                          type="date"
+                          id="booking-date"
+                          name="appointmentDate"
+                          class="text-input tabular-nums"
+                          required
+                          aria-describedby="error-appointmentDate"
+                        />
+                        <p class="field-error" id="error-appointmentDate" hidden></p>
+                      </div>
+
+                      <div class="field-group">
+                        <label for="booking-hour" class="field-label">Consultation Hour</label>
+                        <select
+                          id="booking-hour"
+                          name="appointmentHour"
+                          class="select-input tabular-nums"
+                          required
+                          aria-describedby="error-appointmentHour"
+                        ></select>
+                        <p class="field-error" id="error-appointmentHour" hidden></p>
+                      </div>
+                    </div>
+
+                    <div class="field-group">
+                      <div class="field-label-row">
+                        <label for="booking-notes" class="field-label">Clinical Notes (Optional)</label>
+                        <span class="char-counter tabular-nums" id="notes-counter">0 / 400</span>
+                      </div>
+                      <textarea
+                        id="booking-notes"
+                        name="notes"
+                        class="textarea-input"
+                        rows="3"
+                        placeholder="Describe symptoms, referral details, or accessibility preferences"
+                        aria-describedby="error-notes"
+                      ></textarea>
+                      <p class="field-error" id="error-notes" hidden></p>
+                    </div>
+                  </fieldset>
+
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="submit-booking-btn">
+                      Confirm Appointment
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="clear-form-btn">
+                      Clear Form
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <section
+                id="appointments"
+                class="panel appointments-panel"
+                aria-labelledby="appointments-heading"
+              >
+                <div class="panel-header-row">
+                  <div>
+                    <h2 id="appointments-heading" class="section-title">Confirmed Bookings</h2>
+                    <p class="section-subtitle">
+                      Saved locally in this browser with conflict protection per specialist slot.
+                    </p>
+                  </div>
+                  <span class="bookings-count tabular-nums" id="bookings-count">0 scheduled</span>
+                </div>
+
+                <div id="confirmed-bookings-list" class="bookings-list" aria-live="polite"></div>
+              </section>
+            </div>
+
+            <aside
+              id="diagnostics"
+              class="diagnostics-aside"
+              aria-label="Live System Timings and Diagnostics"
+            >
+              <figure class="media-frame suite-figure">
+                <img
+                  src="/src/assets/images/clinical_care_suite_1796965827046.jpg"
+                  alt="Consultation suite interior with natural daylight and diagnostic display"
+                  referrerpolicy="no-referrer"
+                  class="cover-image"
+                  data-fallback-img
+                />
+                <figcaption class="suite-caption">
+                  Outpatient Consultation Suites · Acoustic privacy and pre-visit diagnostic review
+                </figcaption>
+              </figure>
+
+              <section class="panel diagnostics-panel" aria-labelledby="timings-heading">
+                <div class="panel-header-row">
+                  <h2 id="timings-heading" class="panel-title">System Timings</h2>
+                  <span class="mono-meta">performanceTracker.js</span>
+                </div>
+                <p class="panel-desc">
+                  Measured execution durations across directory loading, filtering, and booking
+                  validation.
+                </p>
+
+                <div class="table-wrap">
+                  <table class="timings-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Operation</th>
+                        <th scope="col" class="num-col">Last</th>
+                        <th scope="col" class="num-col">Avg</th>
+                        <th scope="col" class="num-col">Runs</th>
+                      </tr>
+                    </thead>
+                    <tbody id="timings-tbody">
+                      <tr>
+                        <td colspan="4" class="empty-cell">Waiting for measurements…</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="panel diagnostics-panel" aria-labelledby="logs-heading">
+                <div class="panel-header-row">
+                  <h2 id="logs-heading" class="panel-title">Diagnostics Log</h2>
+                  <div class="diag-actions">
+                    <button type="button" id="reload-directory-btn" class="btn-inline">
+                      Reload
+                    </button>
+                    <button type="button" id="simulate-fallback-btn" class="btn-inline">
+                      Test Fallback
+                    </button>
+                    <button type="button" id="clear-logs-btn" class="btn-inline">
+                      Clear
+                    </button>
+                  </div>
+                </div>
+                <p class="panel-desc">
+                  Non-crashing structured log capturing network recovery and validation events.
+                </p>
+
+                <ul id="diagnostics-log-list" class="log-list" aria-live="polite"></ul>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <strong data-hospital-name>City Harbor Medical Center</strong>
+          <p class="footer-note">
+            Outpatient Appointment Scheduling · Mon–Sat <span data-clinic-hours>08:00–18:00</span>
+          </p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#overview">Overview</a>
+          <a href="#specialists">Specialists</a>
+          <a href="#booking">Book Visit</a>
+          <a href="#appointments">Appointments</a>
+          <a href="#diagnostics">Diagnostics</a>
+        </nav>
+        <p class="footer-policy" data-footer-policy>
+          Lead window: 0–90 days · Max patient name: 80 chars
+        </p>
+      </div>
+    </footer>
+
+    <div
+      id="toast-region"
+      class="toast-region"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

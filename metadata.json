@@ -1,0 +1,6 @@
+{
+  "name": "City Harbor Medical Center — Appointment Booking",
+  "description": "Hospital appointment booking platform with specialist filtering, validated scheduling, live performance instrumentation, and resilient diagnostics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
